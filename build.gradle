@@ -25,6 +25,13 @@ java {
     withSourcesJar()
 }
 
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = "UTF-8"
     options.release = 25
@@ -32,7 +39,4 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.jar {
     archiveClassifier = "fabric-26.2"
-    from("LICENSE") {
-        rename { "${it}_${project.base.archivesName.get()}" }
-    }
 }
